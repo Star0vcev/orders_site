@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Заказ #{{ order.pk }}</h2>
+<ul>
+  <li>Статус: {{ order.get_status_display }}</li>
+  <li>Наименование: {{ order.title }}</li>
+  <li>Тип объёма: {{ order.get_volume_type_display }}</li>
+  {% if order.volume_type == "single" %}
+    <li>Описание: {{ order.description|linebreaks }}</li>
+  {% else %}
+    <li>Документ: {% if order.document %}<a href="{{ order.document.url }}" download>скачать</a>{% else %}—{% endif %}</li>
+    <li>Количество: {{ order.quantity }}</li>
+  {% endif %}
+  <li>Создан: {{ order.created_at|date:"d.m.Y H:i" }}</li>
+  <li>Дата готовности: {% if order.ready_at %}{{ order.ready_at|date:"d.m.Y H:i" }}{% else %}—{% endif %}</li>
+</ul>
+{% endblock %}

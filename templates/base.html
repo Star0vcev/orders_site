@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Заказы</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+      header .user { position:absolute; right:1rem; top:1rem; opacity:.9 }
+      main { max-width: 980px; margin: 2rem auto; }
+      .nowrap { white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><strong><a href="{% url 'orders:list' %}">Мои заказы</a></strong></li>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'orders:create' %}">Новый заказ</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      <div class="user">
+        {% if user.is_authenticated %}
+          {{ user.first_name }} {{ user.last_name }} |
+          <a href="{% url 'orders:logout' %}">Выйти</a>
+        {% endif %}
+      </div>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

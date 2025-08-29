@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h2>Вход</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label>Логин <input type="text" name="username" required></label>
+    <label>Пароль <input type="password" name="password" required></label>
+    <button type="submit">Войти</button>
+  </form>
+</article>
+{% endblock %}

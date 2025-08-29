@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Новый заказ</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <label>Наименование {{ form.title }}</label>
+  <label>Тип объёма {{ form.volume_type }}</label>
+
+  <div id="volume-fields">
+    <label>Описание {{ form.description }}</label>
+    <label>Документ {{ form.document }}</label>
+    <label>Количество {{ form.quantity }}</label>
+  </div>
+
+  <small>Единичный объём — заполните «Описание».  
+  Множественный — прикрепите «Документ» и укажите «Количество».</small>
+
+  <button type="submit">Создать</button>
+</form>
+{% if form.errors %}
+<pre>{{ form.errors }}</pre>
+{% endif %}
+{% endblock %}

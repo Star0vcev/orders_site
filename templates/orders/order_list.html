@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %}</h2>
+
+<form method="get" style="margin:.5rem 0 1rem">
+  <label class="nowrap">
+    Статус
+    <select name="status" onchange="this.form.submit()">
+      <option value="">все</option>
+      {% for key,label in statuses.choices %}
+        <option value="{{ key }}" {% if selected_status == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Создан</th>
+      <th>Статус</th>
+      <th>Наименование</th>
+      <th>Готовность</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+      <tr>
+        <td><a href="{% url 'orders:detail' o.pk %}">#{{ o.pk }}</a></td>
+        <td>{{ o.created_at|date:"d.m.Y H:i" }}</td>
+        <td>{{ o.get_status_display }}</td>
+        <td>{{ o.title }}</td>
+        <td>{% if o.ready_at %}{{ o.ready_at|date:"d.m.Y H:i" }}{% else %}—{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">Нет заказов</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
